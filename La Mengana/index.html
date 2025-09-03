@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Mengana Grill & Cocktails - Authentic Andalucian Cuisine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="LOGO.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="path/to/font-awesome/css/font-awesome.min.css">
+    <!-- Language Switcher Styles -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-image {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("BG.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .dish-card:hover .dish-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .dish-overlay {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .instagram-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .instagram-post {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .instagram-post:hover .instagram-overlay {
+            opacity: 1;
+        }
+        
+        .instagram-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .animate-bounce-slow {
+            animation: bounce 3s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            z-index: 100;
+        }
+        .lang-btn {
+            background: #fff;
+            color: #b45309;
+            border: 2px solid #f59e42;
+            border-radius: 9999px;
+            padding: 0.5rem 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .lang-btn.active, .lang-btn:hover {
+            background: #f59e42;
+            color: #fff;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Language Switcher -->
+    <div class="lang-switcher">
+        <button class="lang-btn active" id="lang-en">EN</button>
+        <button class="lang-btn" id="lang-es">ES</button>
+    </div>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <div>
+                        <a href="#" class="flex items-center">
+                            <img src="LOGO.jpg" alt="La Mengana Logo" class="h-10 w-10 rounded-full">
+                            <span class="ml-2 text-xl font-bold text-amber-600">La Mengana</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Primary Nav -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-amber-600 transition">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-amber-600 transition">About</a>
+                    <a href="#menu" class="text-gray-700 hover:text-amber-600 transition">Menu</a>
+                    <a href="#gallery" class="text-gray-700 hover:text-amber-600 transition">Gallery</a>
+                    <a href="#contact" class="text-gray-700 hover:text-amber-600 transition">Contact</a>
+                </div>
+                
+                <!-- Mobile button -->
+                <div class="md:hidden flex items-center">
+                    <button class="mobile-menu-button outline-none">
+                        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu hidden md:hidden bg-white py-4 px-4">
+            <a href="#home" class="block py-2 text-gray-700 hover:text-amber-600 transition">Home</a>
+            <a href="#about" class="block py-2 text-gray-700 hover:text-amber-600 transition">About</a>
+            <a href="#menu" class="block py-2 text-gray-700 hover:text-amber-600 transition">Menu</a>
+            <a href="#gallery" class="block py-2 text-gray-700 hover:text-amber-600 transition">Gallery</a>
+            <a href="#contact" class="block py-2 text-gray-700 hover:text-amber-600 transition">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-image min-h-screen flex items-center justify-center text-white relative">
+        <div class="absolute inset-0 bg-black opacity-40"></div>
+        <div class="container mx-auto px-6 z-10 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-bounce-slow">La Mengana Grill & Cocktails</h1>
+            <p class="text-xl md:text-2xl mb-8">Authentic Andalucian Cuisine in the Heart of the City</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#menu" class="bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                    View Our Menu
+                </a>
+                <a href="#contact" class="bg-transparent hover:bg-white hover:text-gray-900 text-white font-bold py-3 px-6 border-2 border-white rounded-full transition duration-300 transform hover:scale-105">
+                    Make a Reservation
+                </a>
+            </div>
+        </div>
+        <a href="#about" class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Our Story</h2>
+                    <p class="text-gray-600 mb-4">
+                        La Mengana Grill & Cocktails was born from a passion for sharing the rich flavors and traditions of Andalucian cuisine with the world. Founded in 2024, our restaurant has become a beloved destination for those seeking authentic Andalucian dining experiences.
+                    </p>
+                    <p class="text-gray-600 mb-6">
+                        Our chefs bring generations of culinary knowledge to every dish, using traditional techniques and the freshest ingredients to create meals that tell the story of Andalucia's diverse cultural heritage.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center">
+                            <div class="bg-amber-100 p-3 rounded-full mr-3">
+                                <i class="fas fa-utensils text-amber-600"></i>
+                            </div>
+                            <span class="text-gray-700">Traditional Recipes</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-amber-100 p-3 rounded-full mr-3">
+                                <i class="fas fa-leaf text-amber-600"></i>
+                            </div>
+                            <span class="text-gray-700">Fresh Ingredients</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-amber-100 p-3 rounded-full mr-3">
+                                <i class="fas fa-heart text-amber-600"></i>
+                            </div>
+                            <span class="text-gray-700">Made with Love</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <div class="relative">
+                        <img src="HERO.jpg" alt="About La Mengana" class="rounded-lg shadow-xl w-full h-auto">
+                        <div class="absolute -bottom-6 -right-6 bg-amber-600 p-4 rounded-lg shadow-lg hidden md:block">
+                            <p class="text-white font-bold text-lg">Experience our Flavors</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Dishes -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Our Signature Dishes</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Discover the flavors that make La Mengana Grill & Cocktails a culinary destination</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Dish 1 -->
+                <div class="dish-card bg-white rounded-lg overflow-hidden shadow-lg relative">
+                    <img src="SOLO.jpg" alt="Solomillo" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Solomillo</h3>
+                        <p class="text-gray-600 mb-4">Grilled beef tenderloin served with a rich creamy sauce.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-600 font-bold">€18.99</span>
+                            <button class="text-amber-600 hover:text-amber-700">
+                                <i class="fas fa-plus-circle text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="dish-overlay absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center p-6">
+                        <div class="text-white text-center">
+                            <h3 class="text-xl font-bold mb-2">Solomillo</h3>
+                            <p class="mb-4">Our most popular dish, prepared with a family recipe passed down for generations.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dish 2 -->
+                <div class="dish-card bg-white rounded-lg overflow-hidden shadow-lg relative">
+                    <img src="RUSA.jpg" alt="Ensalada Rusa" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Ensalada Rusa</h3>
+                        <p class="text-gray-600 mb-4">A refreshing potato salad with tuna and mayonnaise.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-600 font-bold">€16.99</span>
+                            <button class="text-amber-600 hover:text-amber-700">
+                                <i class="fas fa-plus-circle text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="dish-overlay absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center p-6">
+                        <div class="text-white text-center">
+                            <h3 class="text-xl font-bold mb-2">Ensalada Rusa</h3>
+                            <p class="mb-4">A traditional dish that showcases the coastal flavors of Andalucia</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dish 3 -->
+                <div class="dish-card bg-white rounded-lg overflow-hidden shadow-lg relative">
+                    <img src="ASADO.jpg" alt="Pollo Asado" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Pollo Asado</h3>
+                        <p class="text-gray-600 mb-4">Grilled chicken marinated in a blend of spices, served with sides.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-600 font-bold">€14.99</span>
+                            <button class="text-amber-600 hover:text-amber-700">
+                                <i class="fas fa-plus-circle text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="dish-overlay absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center p-6">
+                        <div class="text-white text-center">
+                            <h3 class="text-xl font-bold mb-2">Pollo Asado</h3>
+                            <p class="mb-4">A staple of Andalucian cuisine, perfect for a late night snack.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#menu" class="inline-block bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                    View Full Menu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Our Menu</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Explore our diverse selection of Andalucian specialties</p>
+            </div>
+            
+            <div class="flex flex-wrap mb-12">
+                <div class="w-full">
+                    <div class="flex flex-wrap justify-center -mb-px">
+                        <button class="menu-tab active px-6 py-3 border-b-2 border-amber-600 font-medium text-amber-600" data-tab="main">
+                            Main Dishes
+                        </button>
+                        <button class="menu-tab px-6 py-3 border-b-2 border-transparent font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300" data-tab="sides">
+                            Sides
+                        </button>
+                        <button class="menu-tab px-6 py-3 border-b-2 border-transparent font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300" data-tab="drinks">
+                            Drinks
+                        </button>
+                        <button class="menu-tab px-6 py-3 border-b-2 border-transparent font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300" data-tab="desserts">
+                            Desserts
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Dishes -->
+            <div class="menu-content active" id="main-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Menu Item 1 -->
+                    <div class="menu-item bg-white rounded-lg shadow-md p-6 transition duration-300">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-1">Solomillo de vaca</h3>
+                                <p class="text-gray-600 mb-3">Beef tenderloin with a rich sauce</p>
+                            </div>
+                            <span class="text-amber-600 font-bold">$18.99</span>
+                        </div>
+                        
+                    </div>
+                    
+                    <!-- Menu Item 2 -->
+                    <div class="menu-item bg-white rounded-lg shadow-md p-6 transition duration-300">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-1">Pollo Asado al Carbon</h3>
+                                <p class="text-gray-600 mb-3">Grilled chicken with a smoky flavor</p>
+                            </div>
+                            <span class="text-amber-600 font-bold">$16.99</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Item 3 -->
+                    <div class="menu-item bg-white rounded-lg shadow-md p-6 transition duration-300">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-1">Costilla De Cerdo</h3>
+                                <p class="text-gray-600 mb-3">Grilled pork ribs drenched in house sauce, served with a side of house potatoes</p>
+                            </div>
+                            <span class="text-amber-600 font-bold">$20.99</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-pepper-hot text-amber-600 mr-1"></i>
+                            <span>Mild Spicy</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Item 4 -->
+                    <div class="menu-item bg-white rounded-lg shadow-md p-6 transition duration-300">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-1">Pastrami Sandwich</h3>
+                                <p class="text-gray-600 mb-3">Smoked pastrami with mustard on rye bread</p>
+                            </div>
+                            <span class="text-amber-600 font-bold">$19.99</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sides -->
+            <div class="menu-content hidden" id="sides-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Side 1 -->
+                    <div class="menu-item bg-white rounded-lg shadow-md p-6 transition duration-300">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-1">Gazpacho</h3>
+                                <p class="text-gray-600 mb-3">Chilled tomato soup</p>
+                            </div>
+                            <span class="text-amber-600 font-bold">$6.99</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Side 2 -->
+                    <div class="menu-item bg-white rounded-lg shadow-md p-6 transition duration-300">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-1">Patatas Fritas</h3>
+                                <p class="text-gray-600 mb-3">French Fries</p>
+                            </div>
+                            <span class="text-amber-600 font-bold">$5.99</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Side 3 -->
+                    <div class="menu-item bg-white rounded-lg shadow-md p-6 transition duration-300">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-1">Ensalada Mixta</h3>
+                                <p class="text-gray-600 mb-3">Mixed salad</p>
+                            </div>
+                            <span class="text-amber-600 font-bold">$7.99</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Side 4 -->
+                    <div class="menu-item bg-white rounded-lg shadow-md p-6 transition duration-300">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-1">Patatas a la Pobre</h3>
+                                <p class="text-gray-600 mb-3">Traditional potatoes sides</p>
+                            </div>
+                            <span class="text-amber-600 font-bold">$8.99</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Drinks -->
+            <div class="menu-content hidden" id="drinks-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Drink 1 -->
+                    <div class="menu-item bg-white rounded-lg shadow-md p-6 transition duration-300">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-1">Soft Drinks</h3>
+                                <p class="text-gray-600 mb-3">Selection of soft drinks</p>
+                            </div>
+                            <span class="text-amber-600 font-bold">$4.99</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Drink 2 -->
+                    <div class="menu-item bg-white rounded-lg shadow-md p-6 transition duration-300">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-1">Zumo</h3>
+                                <p class="text-gray-600 mb-3">Fresh juice</p>
+                            </div>
+                            <span class="text-amber-600 font-bold">$4.99</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Drink 3 -->
+                    <div class="menu-item bg-white rounded-lg shadow-md p-6 transition duration-300">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-1">Cruzcampo</h3>
+                                <p class="text-gray-600 mb-3">Local beer</p>
+                            </div>
+                            <span class="text-amber-600 font-bold">$5.99</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Drink 4 -->
+                    <div class="menu-item bg-white rounded-lg shadow-md p-6 transition duration-300">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-1">Vino Tinto</h3>
+                                <p class="text-gray-600 mb-3">Andalusian red wine</p>
+                            </div>
+                            <span class="text-amber-600 font-bold">$7.99</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Desserts -->
+            <div class="menu-content hidden" id="desserts-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Dessert 1 -->
+                    <div class="menu-item bg-white rounded-lg shadow-md p-6 transition duration-300">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-1">Cocada</h3>
+                                <p class="text-gray-600 mb-3">Coconut candy</p>
+                            </div>
+                            <span class="text-amber-600 font-bold">$5.99</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Dessert 2 -->
+                    <div class="menu-item bg-white rounded-lg shadow-md p-6 transition duration-300">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-1">Doce de Ginguba</h3>
+                                <p class="text-gray-600 mb-3">Peanut sweet</p>
+                            </div>
+                            <span class="text-amber-600 font-bold">$6.99</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Dessert 3 -->
+                    <div class="menu-item bg-white rounded-lg shadow-md p-6 transition duration-300">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-1">Bolo de Mel</h3>
+                                <p class="text-gray-600 mb-3">Honey cake</p>
+                            </div>
+                            <span class="text-amber-600 font-bold">$7.99</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Dessert 4 -->
+                    <div class="menu-item bg-white rounded-lg shadow-md p-6 transition duration-300">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-1">Gelado de Manga</h3>
+                                <p class="text-gray-600 mb-3">Mango ice cream</p>
+                            </div>
+                            <span class="text-amber-600 font-bold">$5.99</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Our Gallery</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">A visual journey through our culinary world</p>
+            </div>
+            
+            <div class="instagram-gallery">
+                <!-- Instagram Post 1 -->
+                <div class="instagram-post rounded-lg overflow-hidden shadow-lg">
+                    <img src="COSTILLA.jpg" alt="Restaurant Interior" class="w-full h-full object-cover">
+                    <div class="instagram-overlay">
+                        <i class="fas fa-heart text-white text-3xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Instagram Post 2 -->
+                <div class="instagram-post rounded-lg overflow-hidden shadow-lg">
+                    <img src="SOLO.jpg" alt="Angolan Dish" class="w-full h-full object-cover">
+                    <div class="instagram-overlay">
+                        <i class="fas fa-heart text-white text-3xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Instagram Post 3 -->
+                <div class="instagram-post rounded-lg overflow-hidden shadow-lg">
+                    <img src="RUSA.jpg" alt="Traditional Food" class="w-full h-full object-cover">
+                    <div class="instagram-overlay">
+                        <i class="fas fa-heart text-white text-3xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Instagram Post 4 -->
+                <div class="instagram-post rounded-lg overflow-hidden shadow-lg">
+                    <img src="ASADO.jpg" alt="Chef Preparing Food" class="w-full h-full object-cover">
+                    <div class="instagram-overlay">
+                        <i class="fas fa-heart text-white text-3xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Instagram Post 5 -->
+                <div class="instagram-post rounded-lg overflow-hidden shadow-lg">
+                    <img src="BG.jpg" alt="Dining Experience" class="w-full h-full object-cover">
+                    <div class="instagram-overlay">
+                        <i class="fas fa-heart text-white text-3xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Instagram Post 6 -->
+                <div class="instagram-post rounded-lg overflow-hidden shadow-lg">
+                    <img src="HERO.jpg" alt="Happy Customers" class="w-full h-full object-cover">
+                    <div class="instagram-overlay">
+                        <i class="fas fa-heart text-white text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://www.instagram.com/lamenganarestaurante/" target="_blank" class="inline-flex items-center bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                    <i class="fab fa-instagram mr-2"></i> Follow Us on Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-white" id="tripadvisor-reviews">
+      <div class="container mx-auto px-6 text-center">
+        <h2 class="text-3xl font-bold text-gray-800 mb-8">Tripadvisor Reviews</h2>
+        <!-- Tripadvisor Widget Start -->
+        <div id="TA_cdswritereviewlg728" class="TA_cdswritereviewlg">
+          <ul id="Qw1k3" class="TA_links 2Qw1k3">
+            <li id="2Qw1k3" class="2Qw1k3">
+              <a target="_blank" href="https://www.tripadvisor.com/Restaurant_Review-g187440-d26231649-Reviews-or15-La_Mengana_Restaurante-Torremolinos_Costa_del_Sol_Province_of_Malaga_Andalu.html">
+                <img src="https://www.tripadvisor.com/img/cdsi/img2/branding/v2/Tripadvisor_lockup_horizontal_secondary_registered-11900-2.svg" alt="Tripadvisor"/>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <script async src="https://www.jscache.com/wejs?wtype=cdswritereviewlg&amp;uniq=728&amp;locationId=26231649&amp;lang=en_US&amp;lang=en_US"></script>
+        <!-- Tripadvisor Widget End -->
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Contact Us</h2>
+                    <p class="text-gray-600 mb-8">
+                        We'd love to hear from you! Whether you have questions about our menu, want to make a reservation, or just want to say hello, feel free to reach out.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-amber-600 p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">Address</h4>
+                                <p class="text-gray-600">Avd Del Lido 20 <br>Torremolinos <br>Malaga, Spain</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-amber-600 p-3 rounded-full mr-4">
+                                <i class="fas fa-phone-alt text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">Phone</h4>
+                                <p class="text-gray-600">+34 613 92 96 15</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-amber-600 p-3 rounded-full mr-4">
+                                <i class="fas fa-envelope text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">Email</h4>
+                                <p class="text-gray-600">info@lamenganarestaurante.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-amber-600 p-3 rounded-full mr-4">
+                                <i class="fas fa-clock text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">Opening Hours</h4>
+                                <p class="text-gray-600">
+                                    Monday - Saturday: 19:00 - 00:30<br>
+                                    Sunday: Closed
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-bold text-gray-800 mb-4">Follow Us</h4>
+                        <div class="flex space-x-4">
+                            <a href="https://www.tripadvisor.com/Restaurant_Review-g187440-d26231649-Reviews-or15-La_Mengana_Restaurante-Torremolinos_Costa_del_Sol_Province_of_Malaga_Andalu.html" target="_blank" class="bg-gray-800 hover:bg-gray-700 text-white p-3 rounded-full transition">
+                                <i class="fa fa-camera-retro fa-lg"></i> Tripadvisor
+                            </a>
+                            <a href="https://www.instagram.com/lamenganarestaurante/" target="_blank" class="bg-pink-600 hover:bg-pink-700 text-white p-3 rounded-full transition">
+                                <i class="fab fa-instagram"></i> Instagram
+                            </a>
+                            <a href="https://www.facebook.com/lamenganarestaurante" class="bg-blue-400 hover:bg-blue-500 text-white p-3 rounded-full transition">
+                                <i class="fab fa-facebook"></i> Facebook
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <div class="bg-white rounded-lg shadow-xl p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Book a Table</h3>
+                        <!-- Reservation Widget Embed Start -->
+                        <iframe 
+                            src="https://reservation.dish.co/widget/la-mengana" 
+                            style="width:100%; min-height:600px; border:none; overflow:hidden;" 
+                            allowtransparency="true" 
+                            frameborder="0" 
+                            scrolling="no"
+                            title="Book a Table at La Mengana">
+                        </iframe>
+                        <!-- Reservation Widget Embed End -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map -->
+    <div class="h-96 w-full">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d800.4916998774399!2d-4.494542007585208!3d36.62718578890845!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd72fbf4d408d9b3%3A0xb96f0881ca55725a!2sLa%20Mengana%20Restaurante%20Grill%20%7C%20Cocktails!5e0!3m2!1sen!2ses!4v1755177201552!5m2!1sen!2ses" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">La Mengana</h3>
+                    <p class="text-gray-400">
+                        Bringing the authentic flavors of Andalucia to your table since 2024.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="#menu" class="text-gray-400 hover:text-white transition">Menu</a></li>
+                        <li><a href="#gallery" class="text-gray-400 hover:text-white transition">Gallery</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Opening Hours</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex justify-between">
+                            <span>Monday - Friday</span>
+                            <span>19:00 PM - 00:30 AM</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Saturday</span>
+                            <span>19:00 PM - 00:30 AM</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Sunday</span>
+                            <span>Closed</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact Us</h4>
+                    <p class="text-gray-400 mb-2">
+                        <i class="fas fa-map-marker-alt mr-2"></i>Avd Del Lido 20, Torremolinos, Malaga, Spain
+                    </p>
+                    <p class="text-gray-400 mb-2">
+                        <i class="fas fa-phone-alt mr-2"></i>(123) 456-7890
+                    </p>
+                    <p class="text-gray-400 mb-2">
+                        <i class="fas fa-envelope mr-2"></i>info@lamengana.com
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">
+                    &copy; 2024 La Mengana Grill & Cocktails. All rights reserved.
+                </p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="https://www.facebook.com/lamenganarestaurante" target="_blank" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.tripadvisor.com/Restaurant_Review-g187440-d26231649-Reviews-or15-La_Mengana_Restaurante-Torremolinos_Costa_del_Sol_Province_of_Malaga_Andalu.html?m=69573" target="_blank" class="text-gray-400 hover:text-white transition">
+                        <i class="fa fa-camera-retro fa-lg"></i>
+                    </a>
+                    <a href="https://www.instagram.com/lamenganarestaurante/" target="_blank" ="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.yelp.com/biz/la-mengana-torremolinos" target="_blank" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-yelp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-amber-600 text-white p-3 rounded-full shadow-lg opacity-0 invisible transition-all duration-300">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.querySelector('.mobile-menu-button');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Menu tabs
+        const menuTabs = document.querySelectorAll('.menu-tab');
+        const menuContents = document.querySelectorAll('.menu-content');
+        
+        menuTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and contents
+                menuTabs.forEach(t => t.classList.remove('active', 'border-amber-600', 'text-amber-600'));
+                menuTabs.forEach(t => t.classList.add('border-transparent', 'text-gray-500'));
+                menuContents.forEach(c => c.classList.add('hidden'));
+                
+                // Add active class to clicked tab
+                tab.classList.remove('border-transparent', 'text-gray-500');
+                tab.classList.add('active', 'border-amber-600', 'text-amber-600');
+                
+                // Show corresponding content
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(`${tabId}-content`).classList.remove('hidden');
+            });
+        });
+        
+        // Back to top button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // Language Switcher
+        const translations = {
+            en: {
+                nav: ["Home", "About", "Menu", "Gallery", "Contact"],
+                heroTitle: "La Mengana Grill & Cocktails",
+                heroSubtitle: "Authentic Andalucian Cuisine in the Heart of the City",
+                viewMenu: "View Our Menu",
+                makeReservation: "Make a Reservation",
+                aboutTitle: "Our Story",
+                aboutP1: "La Mengana Grill & Cocktails was born from a passion for sharing the rich flavors and traditions of Andalucian cuisine with the world. Founded in 2024, our restaurant has become a beloved destination for those seeking authentic Andalucian dining experiences.",
+                aboutP2: "Our chefs bring generations of culinary knowledge to every dish, using traditional techniques and the freshest ingredients to create meals that tell the story of Andalucia's diverse cultural heritage.",
+                aboutFeatures: ["Traditional Recipes", "Fresh Ingredients", "Made with Love"],
+                aboutExp: "Experience our Flavors",
+                signatureTitle: "Our Signature Dishes",
+                signatureSubtitle: "Discover the flavors that make La Mengana Grill & Cocktails a culinary destination",
+                bookTable: "Book a Table",
+                contactUs: "Contact Us",
+                contactDesc: "We'd love to hear from you! Whether you have questions about our menu, want to make a reservation, or just want to say hello, feel free to reach out.",
+                address: "Avd Del Lido 20 <br>Torremolinos <br>Malaga, Spain",
+                phone: "+244 123 456 789",
+                email: "info@lamenganarestaurante.com",
+                openingHours: "Monday - Saturday: 19:00 - 00:30<br>Sunday: Closed",
+                followUs: "Follow Us",
+                footer: "Bringing the authentic flavors of Andalucia to your table since 2024."
+            },
+            es: {
+                nav: ["Inicio", "Sobre Nosotros", "Menú", "Galería", "Contacto"],
+                heroTitle: "La Mengana Grill & Cocktails",
+                heroSubtitle: "Auténtica cocina andaluza en el corazón de la ciudad",
+                viewMenu: "Ver Nuestro Menú",
+                makeReservation: "Reservar Mesa",
+                aboutTitle: "Nuestra Historia",
+                aboutP1: "La Mengana Grill & Cocktails nació de la pasión por compartir los ricos sabores y tradiciones de la cocina andaluza con el mundo. Fundado en 2024, nuestro restaurante se ha convertido en un destino querido para quienes buscan experiencias auténticas de la gastronomía andaluza.",
+                aboutP2: "Nuestros chefs aportan generaciones de conocimiento culinario a cada plato, utilizando técnicas tradicionales y los ingredientes más frescos para crear comidas que cuentan la historia de la diversa herencia cultural de Andalucía.",
+                aboutFeatures: ["Recetas Tradicionales", "Ingredientes Frescos", "Hecho con Amor"],
+                aboutExp: "Vive nuestros Sabores",
+                signatureTitle: "Nuestros Platos Estrella",
+                signatureSubtitle: "Descubre los sabores que hacen de La Mengana Grill & Cocktails un destino culinario",
+                bookTable: "Reservar Mesa",
+                contactUs: "Contáctanos",
+                contactDesc: "¡Nos encantaría saber de ti! Ya sea que tengas preguntas sobre nuestro menú, quieras hacer una reserva o simplemente saludar, no dudes en contactarnos.",
+                address: "Avd Del Lido 20 <br>Torremolinos <br>Málaga, España",
+                phone: "+244 123 456 789",
+                email: "info@lamenganarestaurante.com",
+                openingHours: "Lunes - Sábado: 19:00 - 00:30<br>Domingo: Cerrado",
+                followUs: "Síguenos",
+                // Additional keys:
+                viewFullMenu: "Ver Menú Completo",
+                ourGallery: "Nuestra Galería",
+                galleryDesc: "Un recorrido visual por nuestro mundo culinario",
+                followInstagram: "Síguenos en Instagram",
+                testimonialsTitle: "Opiniones de Nuestros Clientes",
+                testimonialsDesc: "Escucha a quienes han disfrutado de nuestra auténtica cocina andaluza",
+                menuTitle: "Nuestro Menú",
+                menuDesc: "Explora nuestra variada selección de especialidades andaluzas",
+                mainDishes: "Platos Principales",
+                sides: "Acompañamientos",
+                drinks: "Bebidas",
+                desserts: "Postres",
+                addressFooter: "Avd Del Lido 20, Torremolinos, Málaga, España",
+                phoneFooter: "(123) 456-7890",
+                emailFooter: "info@lamengana.com",
+                quickLinks: "Enlaces Rápidos",
+                aboutUs: "Sobre Nosotros",
+                openingHoursFooter: "Horario de Apertura",
+                mondayFriday: "Lunes - Viernes",
+                saturday: "Sábado",
+                sunday: "Domingo",
+                closed: "Cerrado",
+                footer: "Trayendo los sabores auténticos de Andalucía a tu mesa desde 2024."
+                // Add more as needed for any other visible text
+            }
+        };
+
+        function setLanguage(lang) {
+            // Navigation
+            const navLinks = document.querySelectorAll('.hidden.md\\:flex.items-center.space-x-8 a, .mobile-menu a');
+            navLinks.forEach((el, i) => {
+                if (translations[lang].nav[i]) el.textContent = translations[lang].nav[i];
+            });
+
+            // Hero Section
+            document.querySelector('h1.animate-bounce-slow').textContent = translations[lang].heroTitle;
+            document.querySelector('section#home p').textContent = translations[lang].heroSubtitle;
+            document.querySelector('a.bg-amber-600').textContent = translations[lang].viewMenu;
+            document.querySelector('a.bg-transparent').textContent = translations[lang].makeReservation;
+
+            // About Section
+            document.querySelector('#about h2').textContent = translations[lang].aboutTitle;
+            document.querySelectorAll('#about p')[0].textContent = translations[lang].aboutP1;
+            document.querySelectorAll('#about p')[1].textContent = translations[lang].aboutP2;
+            const aboutFeatures = document.querySelectorAll('#about .flex.flex-wrap.gap-4 .flex.items-center span');
+            aboutFeatures.forEach((el, i) => {
+                if (translations[lang].aboutFeatures[i]) el.textContent = translations[lang].aboutFeatures[i];
+            });
+            document.querySelector('#about .absolute.bg-amber-600 p').textContent = translations[lang].aboutExp;
+
+            // Signature Dishes Section
+            document.querySelector('.py-16.bg-gray-100 h2').textContent = translations[lang].signatureTitle;
+            document.querySelector('.py-16.bg-gray-100 p').textContent = translations[lang].signatureSubtitle;
+
+            // Contact Section
+            document.querySelector('#contact h2').textContent = translations[lang].contactUs;
+            document.querySelector('#contact p.text-gray-600.mb-8').textContent = translations[lang].contactDesc;
+            document.querySelector('#contact .flex.items-start .text-gray-600').innerHTML = translations[lang].address;
+            document.querySelectorAll('#contact .flex.items-start .text-gray-600')[1].textContent = translations[lang].phone;
+            document.querySelectorAll('#contact .flex.items-start .text-gray-600')[2].textContent = translations[lang].email;
+            document.querySelectorAll('#contact .flex.items-start .text-gray-600')[3].innerHTML = translations[lang].openingHours;
+            document.querySelector('#contact .mt-8 h4').textContent = translations[lang].followUs;
+
+            // Reservation Widget Title
+            document.querySelector('#contact .md\\:w-1\\/2 h3').textContent = translations[lang].bookTable;
+
+            // Set active button
+            document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+            document.getElementById('lang-es').classList.toggle('active', lang === 'es');
+        }
+
+        document.getElementById('lang-en').addEventListener('click', () => setLanguage('en'));
+        document.getElementById('lang-es').addEventListener('click', () => setLanguage('es'));
+
+        // Optionally, set default language based on browser
+        // setLanguage(navigator.language.startsWith('es') ? 'es' : 'en');
+    </script>
+</body>
+</html>
